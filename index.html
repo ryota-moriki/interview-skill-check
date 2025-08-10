@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>面接力診断 - きれいごと抜きの本音診断</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div id="startScreen" class="screen active">
+            <div class="container">
+                <h1 class="main-title">面接力診断</h1>
+                <p class="subtitle">きれいごと抜きの本音診断</p>
+                <div class="description">
+                    <p>この診断では、あなたの面接力を6つの軸で評価します。</p>
+                    <p>建前ではなく、実際の面接官目線でストレートな評価をお届けします。</p>
+                    <p>所要時間：約10分（全40問）</p>
+                </div>
+                <div class="axes-description">
+                    <h3>評価される6つの軸</h3>
+                    <ul>
+                        <li><strong>経歴力</strong> - 学歴・職歴・資格の市場価値</li>
+                        <li><strong>雰囲気力</strong> - 第一印象・話し方・立ち振る舞い</li>
+                        <li><strong>業界マッチ度</strong> - 志望業界との相性・適性</li>
+                        <li><strong>業界知識力</strong> - 業界理解・最新動向への認識</li>
+                        <li><strong>論理的思考力</strong> - 受け答えの筋道・説得力</li>
+                        <li><strong>したたかさ</strong> - 社会を渡り歩く処世術・戦略性</li>
+                    </ul>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="nickname" placeholder="ニックネームを入力" maxlength="20">
+                </div>
+                <button id="startBtn" class="btn-primary">診断を開始する</button>
+            </div>
+        </div>
+
+        <div id="questionScreen" class="screen">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <span class="progress-text" id="progressText">1 / 40</span>
+                </div>
+                <div class="question-card">
+                    <h2 id="questionNumber">質問 1</h2>
+                    <p id="questionText" class="question-text"></p>
+                    <div id="answersContainer" class="answers-container"></div>
+                </div>
+                <div class="navigation">
+                    <button id="prevBtn" class="btn-secondary" disabled>戻る</button>
+                    <button id="nextBtn" class="btn-primary" disabled>次へ</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="screen">
+            <div class="container result-container">
+                <h1>診断結果</h1>
+                <p class="result-nickname"><span id="resultNickname"></span>さんの面接力</p>
+                
+                <div class="overall-score">
+                    <h2>総合評価</h2>
+                    <div id="overallScore"></div>
+                    <p class="score-comment" id="overallComment"></p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+
+                <div class="detailed-scores">
+                    <h2>詳細評価</h2>
+                    <div id="detailedScoresContainer"></div>
+                </div>
+
+                <div class="advice-section">
+                    <h2>改善アドバイス</h2>
+                    <div id="adviceContainer"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="shareTwitter" class="btn-share">Xで共有</button>
+                    <button id="shareLine" class="btn-share">LINEで共有</button>
+                    <button id="copyUrl" class="btn-share">URLをコピー</button>
+                    <button id="retryBtn" class="btn-secondary">もう一度診断する</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
